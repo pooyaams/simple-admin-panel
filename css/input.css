@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    @font-face {
+        font-family: 'Roboto';
+        src: url("../fonts/Roboto-Regular.woff2") format('woff2');
+        font-weight: 400;
+        font-display: swap;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Roboto';
+        src: url("../fonts/Roboto-Medium.woff2") format('woff2');
+        font-weight: 500;
+        font-display: swap;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'Roboto';
+        src: url("../fonts/Roboto-Bold.woff2") format('woff2');
+        font-weight: 700;
+        font-display: swap;
+        font-style: normal;
+    }
+
+    input {
+        outline: none;
+    }
+
+    input[type='number']{
+        appearance: none;
+    }
+
+    input:-webkit-autofill {
+        -webkit-box-shadow: 0 0 0 1000px inset;
+        -webkit-text-fill-color: inherit;
+        transition: background-color 5000s ease-in-out 0s;
+    }
+
+}
+
+@theme {
+    --font-Roboto: 'Roboto';
+}
+
+@layer utilities {
+
+    .myShadow {
+        @apply shadow-md;
+        box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+
+        @variant dark {
+            @apply shadow-md;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.6), 0 2px 4px -2px rgba(0,0,0,0.6);
+        }
+    }
+
+}
