@@ -10,7 +10,7 @@
     <link rel="icon" href="./images/favicon.ico">
     <link rel="stylesheet" href="./css/style.css">
 </head>
-<body class="font-Roboto font-normal text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-900">
+<body class="flex min-h-screen font-Roboto font-normal text-zinc-900 dark:text-zinc-100 bg-zinc-50 dark:bg-zinc-900">
 <svg class="hidden">
     <symbol id="setting" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
             stroke="currentColor">
@@ -53,86 +53,352 @@
         <path stroke-linecap="round" stroke-linejoin="round"
               d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z"/>
     </symbol>
+    <symbol id="dollar" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+    </symbol>
+    <symbol id="menu" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+    </symbol>
+    <symbol id="x-mark" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+    </symbol>
+
 </svg>
 
-<aside class="fixed lg:sticky -left-70 lg:left-0 w-72 min-h-screen bg-white dark:bg-zinc-800 myShadow transition-all duration-200 max-lg:z-20 px-6 py-8 flex flex-col">
-    <header class="shrink-0 border-b border-b-zinc-200 dark:border-b-zinc-700 pb-5">
-        <div class="flex justify-between items-center overflow-hidden">
-            <div class="flex gap-x-4">
-                <div>
-                    <div class="size-12 flex items-center justify-center text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-700 rounded-full">
-                        <svg class="size-6">
-                            <use href="#user-solid"></use>
+<!--mobile top bar-->
+<div class="fixed top-0 h-18 w-full myShadow bg-white dark:bg-zinc-800 px-3 lg:hidden">
+    <div class="size-full flex items-center justify-start">
+        <svg class="size-8 hidden">
+            <use href="#menu"></use>
+        </svg>
+        <svg class="size-8">
+            <use href="#x-mark"></use>
+        </svg>
+    </div>
+</div>
+
+<aside class="fixed lg:sticky top-18 lg:top-0 -left-72 lg:left-0 min-w-72 h-screen bg-white dark:bg-zinc-800 myShadow transition-all duration-200 px-6 py-8 max-lg:z-20 max-lg:border-t max-lg:border-zinc-200 dark:max-lg:border-zinc-700">
+    <div class="h-full flex flex-col">
+        <header class="shrink-0 border-b border-b-zinc-200 dark:border-b-zinc-700 pb-5">
+            <div class="flex justify-between items-center overflow-hidden">
+                <div class="flex gap-x-4">
+                    <div>
+                        <div class="size-12 flex items-center justify-center text-zinc-600 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-700 rounded-full">
+                            <svg class="size-6">
+                                <use href="#user-solid"></use>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="">
+                        <h3 class="text-sm font-bold">pooya-amsssssss</h3>
+                        <span class="text-xs text-zinc-600 dark:text-zinc-400">Admin</span>
+                    </div>
+                </div>
+                <div class="flex gap-x-3">
+                    <div id="settingBtn"
+                         class="cursor-pointer text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 hover:dark:text-zinc-100">
+                        <svg class="size-5">
+                            <use href="#setting"></use>
                         </svg>
                     </div>
                 </div>
-                <div class="">
-                    <h3 class="text-sm font-bold">pooya-amsssssss</h3>
-                    <span class="text-xs text-zinc-600 dark:text-zinc-400">Admin</span>
-                </div>
             </div>
-            <div class="flex gap-x-3">
-                <div id="settingBtn"
-                     class="cursor-pointer text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 hover:dark:text-zinc-100">
-                    <svg class="size-5">
-                        <use href="#setting"></use>
-                    </svg>
-                </div>
-            </div>
-        </div>
-    </header>
-    <main class="flex-1 py-4">
-        <ul class="flex flex-col items-start justify-start space-y-1">
-            <li class="w-full flex items-center gap-x-3 font-medium py-2 px-3 rounded-md bg-zinc-100
+        </header>
+        <main class="flex-1 py-4">
+            <ul class="flex flex-col items-start justify-start space-y-1">
+                <li class="w-full flex items-center gap-x-3 font-medium py-2 px-3 rounded-md bg-zinc-100
                     dark:bg-zinc-700 hover:bg-zinc-100 dark:hover:bg-zinc-700">
-                <svg class="size-6">
-                    <use href="#home"></use>
-                </svg>
-                <a href="#">Dashboard</a>
-            </li>
-            <li class="w-full flex items-center gap-x-3 font-medium py-2 px-3 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-700">
-                <svg class="size-6">
-                    <use href="#users"></use>
-                </svg>
-                <a href="./users.html">Users</a>
-            </li>
-            <li class="w-full flex items-center gap-x-3 font-medium py-2 px-3 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-700">
-                <svg class="size-6">
-                    <use href="#cube"></use>
-                </svg>
-                <a href="./products.html">Products</a>
-            </li>
-        </ul>
-    </main>
-    <footer class="shrink-0">
-        <div class="flex gap-x-2 text-zinc-800">
-            <div class="flex-1">
-                <button class="w-full h-10 flex items-center justify-center bg-emerald-500 rounded-md py-1 cursor-pointer hover:bg-emerald-400">
                     <svg class="size-6">
-                        <use href="#logout"></use>
+                        <use href="#home"></use>
                     </svg>
-                </button>
-            </div>
-            <div class="flex-2">
-                <button class="w-full h-10 bg-emerald-500 rounded-md py-1 font-medium cursor-pointer hover:bg-emerald-400">
+                    <a href="#">Dashboard</a>
+                </li>
+                <li class="w-full flex items-center gap-x-3 font-medium py-2 px-3 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-700">
+                    <svg class="size-6">
+                        <use href="#users"></use>
+                    </svg>
+                    <a href="./users.html">Users</a>
+                </li>
+                <li class="w-full flex items-center gap-x-3 font-medium py-2 px-3 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-700">
+                    <svg class="size-6">
+                        <use href="#cube"></use>
+                    </svg>
+                    <a href="./products.html">Products</a>
+                </li>
+            </ul>
+        </main>
+        <footer class="shrink-0">
+            <div class="flex gap-x-2 text-zinc-800">
+                <div class="flex-1">
+                    <button class="w-full h-10 flex items-center justify-center bg-emerald-500 rounded-md py-1 cursor-pointer hover:bg-emerald-400">
+                        <svg class="size-6">
+                            <use href="#logout"></use>
+                        </svg>
+                    </button>
+                </div>
+                <div class="flex-2">
+                    <button class="w-full h-10 bg-emerald-500 rounded-md py-1 font-medium cursor-pointer hover:bg-emerald-400">
                         <span class="hidden items-center justify-center gap-x-2 dark:flex">
                             <svg class="size-6">
                                 <use href="#sun"></use>
                             </svg>
                             light
                         </span>
-                    <span class="flex items-center justify-center gap-x-2 dark:hidden">
+                        <span class="flex items-center justify-center gap-x-2 dark:hidden">
                             <svg class="size-6">
                                 <use href="#moon"></use>
                             </svg>
                             dark
                         </span>
-                </button>
+                    </button>
+                </div>
             </div>
-        </div>
-    </footer>
+        </footer>
+    </div>
 </aside>
 
+<main class="w-full px-4 py-6">
+    <h2 class="text-4xl font-bold">Dashboard</h2>
+
+    <!--infos-->
+    <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 py-6">
+        <div class="flex flex-col items-center gap-y-4 rounded-lg bg-zinc-200 dark:bg-zinc-800 py-8">
+            <p class="text-3xl md:text-4xl font-bold">167,500</p>
+            <div class="flex justify-center items-center gap-x-2 text-zinc-600 dark:text-zinc-400 font-medium text-sm">
+                <svg class="size-6">
+                    <use href="#users"></use>
+                </svg>
+                Total Users
+            </div>
+        </div>
+        <div class="flex flex-col items-center gap-y-4 rounded-lg bg-zinc-200 dark:bg-zinc-800 py-8">
+            <p class="text-3xl md:text-4xl font-bold">365</p>
+            <div class="flex justify-center items-center gap-x-2 text-zinc-600 dark:text-zinc-400 font-medium text-sm">
+                <svg class="size-6">
+                    <use href="#cube"></use>
+                </svg>
+                Total Products
+            </div>
+        </div>
+        <div class="flex flex-col items-center gap-y-4 rounded-lg bg-zinc-200 dark:bg-zinc-800 py-8">
+            <p class="text-3xl md:text-4xl font-bold">$167</p>
+            <div class="flex justify-center items-center gap-x-2 text-zinc-600 dark:text-zinc-400 font-medium text-sm">
+                <svg class="size-6">
+                    <use href="#dollar"></use>
+                </svg>
+                Total Sale
+            </div>
+        </div>
+    </div>
+
+    <!--chart-->
+    <div class="w-full flex flex-col items-center gap-y-4 rounded-lg bg-zinc-200 dark:bg-zinc-800 px-4 pt-4 pb-8 mb-6">
+        <div class="w-full flex items-center justify-between pb-2">
+            <h3 class="text-xl md:text-3xl font-bold">Monthly Sale</h3>
+            <div class="flex justify-center">
+                <div class="flex rounded-full bg-gray-200 dark:bg-zinc-700 p-1 w-28 sm:w-48">
+                    <button id="barBtn"
+                            class="flex-1 text-center py-0.5 sm:py-1 rounded-full bg-emerald-500 text-white font-medium transition-colors cursor-pointer">
+                        Line
+                    </button>
+                    <button id="lineBtn"
+                            class="flex-1 text-center py-0.5 sm:py-1 rounded-full hover:bg-emerald-400 transition-colors cursor-pointer">
+                        Bar
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="w-full h-60 sm:h-100">
+            <canvas id="salesChart"></canvas>
+        </div>
+    </div>
+
+    <!--resent users and products-->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-lg bg-zinc-200 dark:bg-zinc-800 p-4">
+            <h3 class="text-xl md:text-2xl font-bold pb-3">Last Users</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border-collapse whitespace-nowrap">
+                    <thead>
+                        <tr class="text-left text-zinc-500 dark:text-zinc-400">
+                            <th class="px-4 py-2">#</th>
+                            <th class="px-4 py-2">Name</th>
+                            <th class="px-4 py-2">Email</th>
+                            <th class="px-4 py-2">Role</th>
+                            <th class="px-4 py-2">Joined</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-xs divide-y divide-zinc-200 dark:divide-zinc-700">
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">1</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">John Doe</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">john@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">Admin</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-01</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Jane Smith</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">jane@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">User</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Jane Smith</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">jane@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">User</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Jane Smith</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">jane@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">User</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Jane Smith</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">jane@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">User</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Jane Smith</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">jane@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">User</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Jane Smith</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">jane@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">User</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Jane Smith</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">jane@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">User</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Jane Smith</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">jane@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">User</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Jane Smith</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">jane@example.com</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">User</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="rounded-lg bg-zinc-200 dark:bg-zinc-800 p-4">
+            <h3 class="text-xl md:text-2xl font-bold pb-3">Last Sales</h3>
+            <div class="overflow-x-auto">
+                <table class="min-w-full border-collapse whitespace-nowrap">
+                    <thead>
+                        <tr class="text-left text-zinc-500 dark:text-zinc-400">
+                            <th class="px-4 py-2">#</th>
+                            <th class="px-4 py-2">Product</th>
+                            <th class="px-4 py-2">Buyer</th>
+                            <th class="px-4 py-2">Amount ($)</th>
+                            <th class="px-4 py-2">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-xs divide-y divide-zinc-200 dark:divide-zinc-700">
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">1</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">Laptop Pro</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Alice Johnson</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$1,200</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-01</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100 line-clamp-1">Smartphone X</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Bob Smith</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$850</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100 line-clamp-1">Smartphone X</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Bob Smith</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$850</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100 line-clamp-1">Smartphone X</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Bob Smith</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$850</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100 line-clamp-1">Smartphone X</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Bob Smith</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$850</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100 line-clamp-1">Smartphone X</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Bob Smith</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$850</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100 line-clamp-1">Smartphone X</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Bob Smith</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$850</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100 line-clamp-1">Smartphone X</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Bob Smith</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$850</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100 line-clamp-1">Smartphone X</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Bob Smith</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$850</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                        <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                            <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">2</td>
+                            <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100 line-clamp-1">Smartphone X</td>
+                            <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">Bob Smith</td>
+                            <td class="px-4 py-3 text-emerald-500 font-medium">$850</td>
+                            <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">2025-10-02</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+
 <div id="overlay" class="fixed inset-0 w-full h-screen bg-black/20 blur-[6px] z-10 hidden"></div>
+
+<script src="./vendor/chartjs/chart.js"></script>
+<script src="./js/utils/chart.js"></script>
 </body>
 </html>
