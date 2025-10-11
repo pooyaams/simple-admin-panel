@@ -24,7 +24,7 @@
         font-style: normal;
     }
 
-    input {
+    input, select {
         outline: none;
     }
 
