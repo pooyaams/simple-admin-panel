@@ -62,4 +62,38 @@
         }
     }
 
+    /* حالت پیش‌فرض (لایت مود) */
+    ::-webkit-scrollbar {
+        width: 6px; /* ضخامت */
+        height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #f4f4f5; /* zinc-100 */
+        border-radius: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #d4d4d8; /* zinc-300 */
+        border-radius: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #a1a1aa; /* zinc-400 */
+    }
+
+    /* دارک مود */
+    .dark ::-webkit-scrollbar-track {
+        background: #27272a; /* zinc-800 */
+    }
+
+    .dark ::-webkit-scrollbar-thumb {
+        background: #52525b; /* zinc-600 */
+    }
+
+    .dark ::-webkit-scrollbar-thumb:hover {
+        background: #71717a; /* zinc-500 */
+    }
+
+
 }
