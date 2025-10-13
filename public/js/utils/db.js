@@ -1,19 +1,19 @@
-export const addCMSData = async () => {
+export const addCMSData = () => {
     const data = {
-        "recentMonthSale": 34440000,
+        "recentMonthSale": 688,
         "yearlySales": [
-            24065000,
-            16432000,
-            16523000,
-            25983000,
-            24135000,
-            21765000,
-            17699000,
-            25248000,
-            16467000,
-            12967000,
-            18978000,
-            23168000
+            575.5,
+            684.3,
+            550.9,
+            452,
+            813.8,
+            365.7,
+            540,
+            670,
+            753,
+            1100,
+            863.5,
+            478.5
         ],
         "users": [
             {
@@ -211,168 +211,168 @@ export const addCMSData = async () => {
             {
                 "id": "PRD20251012001",
                 "name": "Laptop",
-                "price": 2354000,
+                "price": 75.5,
                 "stock": 49,
                 "addedAt": "2023-06-04"
             },
             {
                 "id": "PRD20251012002",
                 "name": "Smartphone",
-                "price": 2740000,
+                "price": 125,
                 "stock": 44,
                 "addedAt": "2023-10-09"
             },
             {
                 "id": "PRD20251012003",
                 "name": "Headphones",
-                "price": 949000,
+                "price": 25.5,
                 "stock": 18,
                 "addedAt": "2023-01-09"
             },
             {
                 "id": "PRD20251012004",
                 "name": "Keyboard",
-                "price": 40000,
+                "price": 30,
                 "stock": 12,
                 "addedAt": "2023-07-09"
             },
             {
                 "id": "PRD20251012005",
                 "name": "Mouse",
-                "price": 1575000,
+                "price": 15,
                 "stock": 80,
                 "addedAt": "2023-10-07"
             },
             {
                 "id": "PRD20251012006",
                 "name": "Monitor",
-                "price": 2622000,
+                "price": 99.9,
                 "stock": 88,
                 "addedAt": "2023-07-08"
             },
             {
                 "id": "PRD20251012007",
                 "name": "Tablet",
-                "price": 2469000,
+                "price": 65,
                 "stock": 52,
                 "addedAt": "2023-07-02"
             },
             {
                 "id": "PRD20251012008",
                 "name": "Smartwatch",
-                "price": 2704000,
+                "price": 33,
                 "stock": 42,
                 "addedAt": "2024-06-12"
             },
             {
                 "id": "PRD20251012009",
                 "name": "Camera",
-                "price": 972000,
+                "price": 42,
                 "stock": 83,
                 "addedAt": "2024-07-10"
             },
             {
                 "id": "PRD20251012010",
                 "name": "Printer",
-                "price": 2978000,
+                "price": 68.5,
                 "stock": 8,
                 "addedAt": "2024-04-06"
             },
             {
                 "id": "PRD20251012011",
                 "name": "Speaker",
-                "price": 1191000,
+                "price": 58.8,
                 "stock": 52,
                 "addedAt": "2023-09-26"
             },
             {
                 "id": "PRD20251012012",
                 "name": "Router",
-                "price": 622000,
+                "price": 49.9,
                 "stock": 91,
                 "addedAt": "2023-02-16"
             },
             {
                 "id": "PRD20251012013",
                 "name": "Microphone",
-                "price": 1844000,
+                "price": 39.9,
                 "stock": 26,
                 "addedAt": "2023-08-24"
             },
             {
                 "id": "PRD20251012014",
                 "name": "SSD",
-                "price": 1662000,
+                "price": 40,
                 "stock": 31,
                 "addedAt": "2024-04-12"
             },
             {
                 "id": "PRD20251012015",
                 "name": "HDD",
-                "price": 38000,
+                "price": 29,
                 "stock": 93,
                 "addedAt": "2024-05-09"
             },
             {
                 "id": "PRD20251012016",
                 "name": "Graphics Card",
-                "price": 1604000,
+                "price": 450,
                 "stock": 66,
                 "addedAt": "2024-01-21"
             },
             {
                 "id": "PRD20251012017",
                 "name": "Motherboard",
-                "price": 2609000,
+                "price": 165,
                 "stock": 93,
                 "addedAt": "2024-08-09"
             },
             {
                 "id": "PRD20251012018",
                 "name": "RAM",
-                "price": 1777000,
+                "price": 45,
                 "stock": 39,
                 "addedAt": "2024-06-20"
             },
             {
                 "id": "PRD20251012019",
                 "name": "Power Supply",
-                "price": 2419000,
+                "price": 36,
                 "stock": 38,
                 "addedAt": "2023-05-05"
             },
             {
                 "id": "PRD20251012020",
                 "name": "Case",
-                "price": 1909000,
+                "price": 20,
                 "stock": 80,
                 "addedAt": "2023-05-19"
             },
             {
                 "id": "PRD20251012021",
                 "name": "Drone",
-                "price": 2342000,
+                "price": 80,
                 "stock": 34,
                 "addedAt": "2024-03-08"
             },
             {
                 "id": "PRD20251012022",
                 "name": "Projector",
-                "price": 2754000,
+                "price": 65,
                 "stock": 14,
                 "addedAt": "2023-05-06"
             },
             {
                 "id": "PRD20251012023",
                 "name": "TV",
-                "price": 278000,
+                "price": 110,
                 "stock": 71,
                 "addedAt": "2023-11-30"
             },
             {
                 "id": "PRD20251012024",
                 "name": "Game Console",
-                "price": 2012000,
+                "price": 160,
                 "stock": 82,
                 "addedAt": "2023-12-13"
             }
@@ -382,70 +382,70 @@ export const addCMSData = async () => {
                 "id": "ORD20251012001",
                 "productName": "Motherboard",
                 "buyerName": "Ava Rodriguez",
-                "amount": 2609000,
+                "amount": 450,
                 "date": "2024-09-22"
             },
             {
                 "id": "ORD20251012002",
                 "productName": "Smart Home Hub",
                 "buyerName": "Olivia Hernandez",
-                "amount": 688000,
+                "amount": 70,
                 "date": "2024-04-28"
             },
             {
                 "id": "ORD20251012003",
                 "productName": "Case",
                 "buyerName": "Noah Smith",
-                "amount": 1909000,
+                "amount": 33,
                 "date": "2024-01-07"
             },
             {
                 "id": "ORD20251012004",
                 "productName": "Monitor",
                 "buyerName": "Jack Walker",
-                "amount": 2622000,
+                "amount": 80,
                 "date": "2024-08-01"
             },
             {
                 "id": "ORD20251012005",
                 "productName": "Laptop",
                 "buyerName": "Noah Smith",
-                "amount": 2354000,
+                "amount": 300,
                 "date": "2024-09-20"
             },
             {
                 "id": "ORD20251012006",
                 "productName": "Bluetooth Adapter",
                 "buyerName": "Zoe Lewis",
-                "amount": 249000,
+                "amount": 15,
                 "date": "2024-06-17"
             },
             {
                 "id": "ORD20251012007",
                 "productName": "Smartphone",
                 "buyerName": "Benjamin Clark",
-                "amount": 2740000,
+                "amount": 250,
                 "date": "2024-01-09"
             },
             {
                 "id": "ORD20251012008",
                 "productName": "Car Charger",
                 "buyerName": "Alexander Young",
-                "amount": 704000,
+                "amount": 11,
                 "date": "2024-04-11"
             },
             {
                 "id": "ORD20251012009",
                 "productName": "Flash Drive",
                 "buyerName": "Charlotte Davis",
-                "amount": 1835000,
+                "amount": 8,
                 "date": "2024-08-16"
             },
             {
                 "id": "ORD20251012010",
                 "productName": "Flash Drive",
                 "buyerName": "Mason Lopez",
-                "amount": 1835000,
+                "amount": 13,
                 "date": "2024-07-28"
             }
         ],

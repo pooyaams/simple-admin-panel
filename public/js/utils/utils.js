@@ -5,3 +5,5 @@ const setData = (data) => {
 const getData = () => {
     return JSON.parse(localStorage.getItem('cmsData'));
 }
+
+export {setData, getData}
