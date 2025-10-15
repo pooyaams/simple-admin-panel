@@ -39,8 +39,8 @@
     }
 
     input:-webkit-autofill {
-        -webkit-box-shadow: 0 0 0 1000px inset;
-        -webkit-text-fill-color: inherit;
+        -webkit-box-shadow: 0 0 0 1000px transparent;
+        -webkit-text-fill-color: white;
         transition: background-color 5000s ease-in-out 0s;
     }
 
