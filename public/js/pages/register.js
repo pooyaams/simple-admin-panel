@@ -1,9 +1,11 @@
 import {getData, setData} from "../utils/utils.js";
+import {addCMSData} from "../utils/db.js";
 
 const registerBtn = document.querySelector('#registerBtn');
 const error = document.querySelector('#error');
 
 const data = getData();
+if (!data) addCMSData();
 
 registerBtn.addEventListener('click', (e) => {
     const fullName = document.querySelector('#fullName').value.trim();

@@ -1,9 +1,11 @@
 import {getData} from "../utils/utils.js";
+import {addCMSData} from "../utils/db.js";
 
 const loginBtn = document.querySelector('#loginBtn');
 const error = document.querySelector('#error');
 
 const data = getData()
+if (!data) addCMSData();
 
 loginBtn.addEventListener('click', () => {
     const emailUsername = document.querySelector('#emailUsername').value.trim();
