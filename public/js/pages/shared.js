@@ -2,10 +2,17 @@ import {addCMSData} from "../utils/db.js";
 import {getData} from "../utils/utils.js";
 
 window.addEventListener('load', () => {
+    const adminName = document.querySelector('#adminName');
+    const userRole = document.querySelector('#userRole');
+
     const isLogin = (JSON.parse(localStorage.getItem('cmsUser')));
 
     if (!isLogin && location.href !== 'login.html') location.href = 'login.html';
 
     const data = getData();
     if (!data) addCMSData();
+
+    const admin = data.users.find(user => user.id === isLogin);
+    adminName.innerHTML = admin.username;
+    userRole.innerHTML = admin.role;
 })
