@@ -28,6 +28,9 @@ registerBtn.addEventListener('click', (e) => {
 
                 data.users.push(newUser);
                 setData(data);
+
+                localStorage.setItem('cmsUser', JSON.stringify(newUser.id));
+                location.href = 'index.html';
             } else {
                 error.innerHTML = 'Username or Email already exists.'
             }
