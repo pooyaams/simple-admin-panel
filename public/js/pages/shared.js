@@ -10,6 +10,8 @@ window.addEventListener('load', () => {
 
     if (!isLogin && location.href !== 'login.html') location.href = 'login.html';
 
+    document.body.classList.remove('hidden');
+
     const data = getData();
     if (!data) addCMSData();
 
