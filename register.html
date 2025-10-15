@@ -16,30 +16,33 @@
     <div>
         <h2 class="text-xl md:text-2xl font-bold">Create Account</h2>
     </div>
-    <form class="space-y-5 pt-6">
+    <div id="error" class="w-full text-rose-500 text-sm font-medium pb-2 pt-6">
+
+    </div>
+    <form class="space-y-5 " >
         <div class="">
-            <input type="text"
+            <input type="text" id="fullName"
                    class="h-10 w-full border bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-700 py-px px-2 rounded-md focus:border-zinc-500"
                    placeholder="Full Name">
         </div>
         <div class="">
-            <input type="text"
+            <input type="text" id="username"
                    maxlength="15"
                    class="h-10 w-full border bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-700 py-px px-2 rounded-md focus:border-zinc-500"
                    placeholder="Username">
         </div>
         <div class="">
-            <input type="email"
+            <input type="email" id="email"
                    class="h-10 w-full border bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-700 py-px px-2 rounded-md focus:border-zinc-500"
                    placeholder="Email">
         </div>
         <div class="">
-            <input type="password"
+            <input type="password" id="password"
                    class="h-10 w-full border bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-700 py-px px-2 rounded-md focus:border-zinc-500"
                    placeholder="Password">
         </div>
         <div>
-            <button class="w-full h-10 bg-emerald-500 rounded-md py-1 font-medium cursor-pointer hover:bg-emerald-400">
+            <button id="registerBtn" type="button" class="w-full h-10 bg-emerald-500 rounded-md py-1 font-medium cursor-pointer hover:bg-emerald-400">
                 Register
             </button>
         </div>
@@ -51,5 +54,7 @@
 </div>
 
 <script src="./js/utils/theme.js"></script>
+<script src="./js/pages/shared.js" type="module"></script>
+<script src="./js/pages/register.js" type="module"></script>
 </body>
 </html>
