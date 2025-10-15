@@ -421,6 +421,9 @@
   .animate-ping {
     animation: var(--animate-ping);
   }
+  .cursor-not-allowed {
+    cursor: not-allowed;
+  }
   .cursor-pointer {
     cursor: pointer;
   }
