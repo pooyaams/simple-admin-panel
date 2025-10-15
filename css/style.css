@@ -226,6 +226,9 @@
   }
 }
 @layer utilities {
+  .\@container {
+    container-type: inline-size;
+  }
   .pointer-events-none {
     pointer-events: none;
   }
@@ -265,6 +268,24 @@
   .z-10 {
     z-index: 10;
   }
+  .container {
+    width: 100%;
+    @media (width >= 40rem) {
+      max-width: 40rem;
+    }
+    @media (width >= 48rem) {
+      max-width: 48rem;
+    }
+    @media (width >= 64rem) {
+      max-width: 64rem;
+    }
+    @media (width >= 80rem) {
+      max-width: 80rem;
+    }
+    @media (width >= 96rem) {
+      max-width: 96rem;
+    }
+  }
   .mx-auto {
     margin-inline: auto;
   }
@@ -288,6 +309,9 @@
   }
   .hidden {
     display: none;
+  }
+  .inline-block {
+    display: inline-block;
   }
   .size-2 {
     width: calc(var(--spacing) * 2);
@@ -516,6 +540,10 @@
   .rounded-xl {
     border-radius: var(--radius-xl);
   }
+  .\!border {
+    border-style: var(--tw-border-style) !important;
+    border-width: 1px !important;
+  }
   .border {
     border-style: var(--tw-border-style);
     border-width: 1px;
@@ -528,11 +556,23 @@
     border-bottom-style: var(--tw-border-style);
     border-bottom-width: 1px;
   }
+  .\!border-zinc-200 {
+    border-color: var(--color-zinc-200) !important;
+  }
   .border-zinc-200 {
     border-color: var(--color-zinc-200);
   }
   .border-b-zinc-200 {
     border-bottom-color: var(--color-zinc-200);
+  }
+  .\!bg-rose-500 {
+    background-color: var(--color-rose-500) !important;
+  }
+  .\!bg-transparent {
+    background-color: transparent !important;
+  }
+  .\!bg-zinc-800 {
+    background-color: var(--color-zinc-800) !important;
   }
   .bg-black\/20 {
     background-color: color-mix(in srgb, #000 20%, transparent);
@@ -591,6 +631,9 @@
   .p-6 {
     padding: calc(var(--spacing) * 6);
   }
+  .\!px-8 {
+    padding-inline: calc(var(--spacing) * 8) !important;
+  }
   .px-2 {
     padding-inline: calc(var(--spacing) * 2);
   }
@@ -602,6 +645,12 @@
   }
   .px-6 {
     padding-inline: calc(var(--spacing) * 6);
+  }
+  .\!py-2 {
+    padding-block: calc(var(--spacing) * 2) !important;
+  }
+  .\!py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5) !important;
   }
   .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
@@ -660,6 +709,10 @@
   .font-Roboto {
     font-family: var(--font-Roboto);
   }
+  .\!text-xl {
+    font-size: var(--text-xl) !important;
+    line-height: var(--tw-leading, var(--text-xl--line-height)) !important;
+  }
   .text-3xl {
     font-size: var(--text-3xl);
     line-height: var(--tw-leading, var(--text-3xl--line-height));
@@ -698,6 +751,12 @@
   }
   .whitespace-nowrap {
     white-space: nowrap;
+  }
+  .\!text-white {
+    color: var(--color-white) !important;
+  }
+  .\!text-zinc-900 {
+    color: var(--color-zinc-900) !important;
   }
   .text-blue-500 {
     color: var(--color-blue-500);
@@ -960,6 +1019,11 @@
       }
     }
   }
+  .dark\:\!border-zinc-700 {
+    &:where(.dark, .dark *) {
+      border-color: var(--color-zinc-700) !important;
+    }
+  }
   .dark\:border-zinc-700 {
     &:where(.dark, .dark *) {
       border-color: var(--color-zinc-700);
@@ -1020,6 +1084,11 @@
   .dark\:bg-zinc-900 {
     &:where(.dark, .dark *) {
       background-color: var(--color-zinc-900);
+    }
+  }
+  .dark\:\!text-zinc-100 {
+    &:where(.dark, .dark *) {
+      color: var(--color-zinc-100) !important;
     }
   }
   .dark\:text-blue-300 {

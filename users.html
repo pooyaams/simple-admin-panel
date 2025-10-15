@@ -160,7 +160,7 @@
         <footer class="shrink-0">
             <div class="flex gap-x-2 text-zinc-800">
                 <div class="flex-1">
-                    <button class="w-full h-10 flex items-center justify-center bg-emerald-500 rounded-md py-1 cursor-pointer hover:bg-emerald-400">
+                    <button id="logoutBtn" type="button" class="w-full h-10 flex items-center justify-center bg-emerald-500 rounded-md py-1 cursor-pointer hover:bg-emerald-400">
                         <svg class="size-6">
                             <use href="#logout"></use>
                         </svg>
@@ -341,6 +341,7 @@
 
 <div id="overlay" class="fixed inset-0 w-full h-screen bg-black/20 blur-[6px] z-10 hidden"></div>
 
+<script src="./vendor/sweetalert2/sweetalert2@11.js"></script>
 <script src="./js/utils/theme.js"></script>
 <script src="./js/pages/shared.js" type="module"></script>
 </body>
