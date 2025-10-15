@@ -4,6 +4,7 @@ const usersCount = document.querySelector('#usersCount');
 const productsCount = document.querySelector('#productsCount');
 const monthlySaleAmount = document.querySelector('#monthlySaleAmount');
 const lastUsersContainer = document.querySelector('#lastUsersContainer');
+const lastSalesContainer = document.querySelector('#lastSalesContainer');
 
 window.addEventListener('load', () => {
     const data = getData();
@@ -15,11 +16,11 @@ window.addEventListener('load', () => {
 
     // show last users
     const lastUsers = data.users.reverse().slice(0, 10);
-    lastUsers.forEach((user) => {
+    lastUsers.forEach((user, index) => {
         lastUsersContainer.insertAdjacentHTML("beforeend",
             `
                 <tr class=" rounded-xl hover:shadow-md transition-shadow">
-                    <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">1</td>
+                    <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">${index+1}</td>
                     <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">${user.fullName}</td>
                     <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">${user.email}</td>
                     <td class="px-4 py-3 font-medium ${user.role === 'admin' ? 'text-emerald-500': 'text-indigo-400'}">${user.role.toUpperCase()}</td>
@@ -28,4 +29,20 @@ window.addEventListener('load', () => {
             `
         )
     });
+
+    // show last sales
+    const lastSales = data.orders;
+    lastSales.forEach((sale, index) => {
+        lastSalesContainer.insertAdjacentHTML("beforeend",
+            `
+                <tr class=" rounded-xl hover:shadow-md transition-shadow">
+                    <td class="px-4 py-3 font-medium text-zinc-500 dark:text-zinc-400">${index+1}</td>
+                    <td class="px-4 py-3 text-zinc-900 dark:text-zinc-100">${sale.productName}</td>
+                    <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300 truncate">${sale.buyerName}</td>
+                    <td class="px-4 py-3 text-emerald-500 font-medium">$${sale.amount}</td>
+                    <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">${sale.date}</td>
+                </tr>
+            `
+        )
+    })
 });
