@@ -1,7 +1,15 @@
+import {getData} from "./utils.js";
+
 const ctx = document.getElementById('salesChart');
+const chartTypeBtns = document.getElementById('chartTypeBtns');
+let chart = new Chart(ctx, {});
+
+const yearlySales = getData().yearlySales;
 
 const showChart = (data, type) => {
-    new Chart(ctx, {
+    chart.destroy();
+
+    chart = new Chart(ctx, {
         type: type,
         data: {
             labels: [
@@ -48,4 +56,22 @@ const showChart = (data, type) => {
     });
 }
 
-showChart([1200, 1900, 3000, 2500, 3200, 4000, 3800, 4200, 3600, 4400, 4800, 5000], 'line');
+// show default chart
+showChart(yearlySales, 'line');
+
+chartTypeBtns.addEventListener('click', (event) => {
+    const btn = event.target.closest('.chartTypeBtn');
+    if (!btn) return;
+
+    chartTypeBtns.querySelectorAll('button').forEach((btn) => {
+        btn.classList.remove("bg-emerald-500");
+        btn.classList.add("hover:bg-emerald-400");
+    });
+
+    btn.classList.add('bg-emerald-500');
+    btn.classList.remove("hover:bg-emerald-400");
+
+    const type = btn.dataset.type;
+
+    showChart(yearlySales, type);
+});
