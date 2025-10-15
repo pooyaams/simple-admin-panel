@@ -1,10 +1,14 @@
-import {getData} from "../utils/utils.js";
+import {getData, hideModal, showModal, timeAgo} from "../utils/utils.js";
 
 const usersCount = document.querySelector('#usersCount');
 const productsCount = document.querySelector('#productsCount');
 const monthlySaleAmount = document.querySelector('#monthlySaleAmount');
 const lastUsersContainer = document.querySelector('#lastUsersContainer');
 const lastSalesContainer = document.querySelector('#lastSalesContainer');
+const notificationBell = document.querySelector('#notificationBell');
+const notificationModalXBtn = document.querySelector('#notificationModalXBtn');
+const notificationsContainer = document.querySelector('#notificationsContainer');
+const readAllNotifications = document.querySelector('#readAllNotifications');
 
 window.addEventListener('load', () => {
     const data = getData();
@@ -43,6 +47,72 @@ window.addEventListener('load', () => {
                     <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 text-sm">${sale.date}</td>
                 </tr>
             `
-        )
-    })
+        );
+    });
+
+    // notification
+    const notifications = data.notifications;
+    const isActiveNotification = notifications.some((notification) => !notification.isRead);
+    if (isActiveNotification) {
+        notificationBell.querySelector('span').classList.remove('hidden');
+        notificationBell.addEventListener('click', () => {
+            showNotifications(notifications, notificationsContainer);
+            showModal('notificationsModal');
+        });
+    }
+
+    // close notification modal
+    notificationModalXBtn.addEventListener('click', () => {
+        hideModal('notificationsModal');
+    });
+
+    // read notification
+    notificationsContainer.addEventListener('click', (event) => {
+        const readBtn = event.target.closest('.notificationReadBtn');
+        if (!readBtn) return;
+
+        const id = readBtn.dataset.id;
+
+        const notificationIndex = notifications.findIndex((notification) => notification.id === id);
+
+        notifications[notificationIndex].isRead = true;
+
+        showNotifications(notifications, notificationsContainer);
+
+    });
+
+    // read all notification
+    readAllNotifications.addEventListener('click', () => {
+        notifications.forEach(notification => notification.isRead = true);
+        showNotifications(notifications, notificationsContainer);
+    });
 });
+
+const showNotifications = (notifications, container) => {
+
+    container.innerHTML = '';
+
+    notifications = notifications.filter((notification) => !notification.isRead);
+
+    if (notifications.length) {
+        notifications.forEach((notification) => {
+            container.insertAdjacentHTML("beforeend",
+                `
+                <li class="flex items-start gap-3 py-3">
+                    <svg data-id="${notification.id}" class="notificationReadBtn shrink-0 size-5 text-zinc-900 dark:text-zinc-100 cursor-pointer hover:text-green-500"><use href="#eye"></use></svg>
+                    <p class="flex-1 text-sm text-zinc-600 dark:text-zinc-400">${notification.message}</p>
+                    <span class="shrink-0 text-rose-500 text-xs whitespace-nowrap">${timeAgo(notification.createdAt)}</span>
+                </li>
+            `
+            );
+        });
+    }else {
+        container.insertAdjacentHTML("beforeend",
+            `
+                <li class="flex items-start justify-center gap-3 py-15">
+                    <p class="text-sm text-rose-500">There is no notifications.</p>
+                </li>
+            `
+        );
+    }
+}

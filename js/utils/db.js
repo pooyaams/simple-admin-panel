@@ -454,15 +454,15 @@ export const addCMSData = () => {
                 "id": "291837465029183",
                 "title": "Stock Refilled",
                 "message": "Product 'Laptop Stand' has been restocked with 50 items",
-                "createdAt": "2025-10-01T08:00:00Z",
-                "isRead": true
+                "createdAt": "2025-10-15T12:41:39",
+                "isRead": false
             },
             {
                 "id": "364728190283746",
                 "title": "Admin Login",
                 "message": "Admin 'super_admin' logged in from IP 192.168.1.25",
                 "createdAt": "2025-09-30T22:15:00Z",
-                "isRead": true
+                "isRead": false
             },
             {
                 "id": "918273645182736",
@@ -476,14 +476,14 @@ export const addCMSData = () => {
                 "title": "Product Out of Stock",
                 "message": "Product 'Smartphone Case' is now out of stock",
                 "createdAt": "2025-09-28T15:55:00Z",
-                "isRead": true
+                "isRead": false
             },
             {
                 "id": "837261940283746",
                 "title": "New Order",
                 "message": "Sophia Lee purchased 'USB-C Cable' for $9.99",
                 "createdAt": "2025-09-28T10:30:00Z",
-                "isRead": true
+                "isRead": false
             },
             {
                 "id": "109283746564738",
@@ -497,7 +497,7 @@ export const addCMSData = () => {
                 "title": "New Order",
                 "message": "Olivia White purchased 'Mechanical Keyboard' for $75.00",
                 "createdAt": "2025-09-26T16:12:00Z",
-                "isRead": true
+                "isRead": false
             },
             {
                 "id": "374829102938475",
@@ -518,7 +518,7 @@ export const addCMSData = () => {
                 "title": "Discount Applied",
                 "message": "Promo code 'WELCOME10' used by Daniel Harris",
                 "createdAt": "2025-09-24T17:25:00Z",
-                "isRead": true
+                "isRead": false
             }
         ]
     };

@@ -178,11 +178,11 @@
 <main class="w-full px-4 py-6 max-lg:pt-20">
     <div class="flex items-center justify-between">
         <h2 class="text-4xl font-bold">Dashboard</h2>
-        <div class="relative hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer p-1 rounded-full">
+        <div id="notificationBell" class="relative hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer p-1 rounded-full">
             <svg class="size-7">
                 <use href="#bell"></use>
             </svg>
-            <span class="size-2 absolute top-0 left-0 bg-rose-500 rounded animate-ping"></span>
+            <span class="size-2 absolute top-0 left-0 bg-rose-500 rounded animate-ping hidden"></span>
         </div>
     </div>
 
@@ -279,42 +279,23 @@
 </main>
 
 <div id="notificationsModal"
-     class="fixed inset-0 w-full min-h-screen flex items-center justify-center mx-auto bg-black/30 backdrop-blur-xs hidden">
-    <div class="max-w-110 w-full max-h-[90vh] flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-xl p-6">
+     class="fixed inset-0 w-full min-h-screen flex items-center justify-center mx-auto bg-black/30 backdrop-blur-xs transition duration-200 opacity-0 pointer-events-none">
+    <div class="max-w-120 w-full max-h-screen sm:max-h-[90vh] flex flex-col bg-zinc-50 dark:bg-zinc-900 rounded-xl p-6">
         <header class="flex items-center justify-between">
             <h2 class="text-zinc-900 dark:text-zinc-100 font-bold text-xl">Notifications</h2>
-            <div class="hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer p-1 rounded-full">
+            <div id="notificationModalXBtn" class="hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer p-1 rounded-full">
                 <svg class="size-6 text-zinc-400 dark:text-zinc-600">
                     <use href="#x-mark"></use>
                 </svg>
             </div>
         </header>
-        <main class="flex-1 max-h-120 overflow-y-auto mt-4">
-            <ul class="divide-y divide-zinc-200 dark:divide-zinc-700 space-y-2 pr-4">
-                <li class="flex items-start gap-3 py-3">
-                    <svg class="size-5 text-zinc-900 dark:text-zinc-100 cursor-pointer hover:text-green-500"><use href="#eye"></use></svg>
-                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Password attempt failed 3 times.</p>
-                </li>
-                <li class="flex items-start gap-3 py-3">
-                    <svg class="size-5 text-zinc-900 dark:text-zinc-100 cursor-pointer hover:text-green-500"><use href="#eye"></use></svg>
-                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Password attempt failed 3 times.</p>
-                </li>
-                <li class="flex items-start gap-3 py-3">
-                    <svg class="size-5 text-zinc-900 dark:text-zinc-100 cursor-pointer hover:text-green-500"><use href="#eye"></use></svg>
-                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Password attempt failed 3 times.</p>
-                </li>
-                <li class="flex items-start gap-3 py-3">
-                    <svg class="size-5 text-zinc-900 dark:text-zinc-100 cursor-pointer hover:text-green-500"><use href="#eye"></use></svg>
-                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Password attempt failed 3 times.</p>
-                </li>
-                <li class="flex items-start gap-3 py-3">
-                    <svg class="size-5 text-zinc-900 dark:text-zinc-100 cursor-pointer hover:text-green-500"><use href="#eye"></use></svg>
-                    <p class="text-sm text-zinc-600 dark:text-zinc-400">Password attempt failed 3 times.</p>
-                </li>
+        <main class="flex-1 overflow-y-auto mt-4">
+            <ul id="notificationsContainer" class="divide-y divide-zinc-200 dark:divide-zinc-700 space-y-2 pr-4">
+
             </ul>
         </main>
         <footer class="pt-4">
-            <button class="w-full h-10 bg-emerald-500 rounded-md py-1 font-medium cursor-pointer hover:bg-emerald-400">
+            <button id="readAllNotifications" class="w-full h-10 bg-emerald-500 rounded-md py-1 font-medium cursor-pointer hover:bg-emerald-400">
                 Seen All
             </button>
         </footer>
