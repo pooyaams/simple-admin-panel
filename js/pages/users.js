@@ -1,10 +1,71 @@
-import {getData} from "../utils/utils.js";
+import {getData, hideModal, notyf, setData, showModal} from "../utils/utils.js";
 
 window.addEventListener('load', () => {
-    const data = getData();
-    const users = data.users;
+    const newUserModalBtn = document.querySelector('#newUserModalBtn');
+    const newUserModalXBtn = document.querySelector('#newUserModalXBtn');
+    const newUserModalError = document.querySelector('#newUserModalError');
+    const newUserSubmitBtn = document.querySelector('#newUserSubmitBtn');
+    const newUserForm = document.querySelector('#newUserForm');
 
-    showUsers(users, 1, 10);
+    let data = getData();
+    let showingUsers = data.users;
+    let page = 1;
+    let limit = 10;
+
+    // show 10 users Default
+    setTimeout(() => {
+        showUsers(showingUsers.reverse(), page, limit);
+    }, 3000);
+
+    // new user
+    newUserModalBtn.addEventListener('click', () => {
+        showModal('newUserModal');
+    });
+    newUserModalXBtn.addEventListener('click', () => {
+        newUserForm.reset();
+        hideModal('newUserModal');
+    });
+    newUserSubmitBtn.addEventListener('click', () => {
+        const fullName = document.querySelector('#fullName').value.trim();
+        const username = document.querySelector('#username').value.trim();
+        const email = document.querySelector('#email').value.trim();
+        const password = document.querySelector('#password').value.trim();
+        const role = document.querySelector('#role').value;
+
+        if (fullName !== "" && username !== "" && email !== "" && password !== "" && role !== "0") {
+            if (username.length < 15) {
+                const isDuplicate = data.users.some((user) => user.email === email || user.username === username);
+
+                if (!isDuplicate) {
+                    const newUser = {
+                        id: Date.now().toString() + (Math.floor(Math.random() * 10000)).toString(),
+                        fullName,
+                        username,
+                        email,
+                        password,
+                        createdAt: new Date().toISOString().slice(0, 10),
+                        role
+                    }
+
+                    data.users.push(newUser);
+                    setData(data);
+                    showingUsers = data.users;
+                    showUsers(showingUsers.reverse(), page, limit);
+
+                    hideModal('newUserModal');
+                    notyf.success('User added successfully.');
+                } else {
+                    newUserModalError.innerHTML = 'Username or Email already exists.';
+                }
+
+            } else {
+                newUserModalError.innerHTML = 'Username must be less then 15 characters.';
+            }
+        } else {
+            newUserModalError.innerHTML = 'please fill all fields.';
+        }
+    });
+
 });
 
 const showUsers = (users, page, limit, append=false) => {

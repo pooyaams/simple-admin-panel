@@ -1,3 +1,12 @@
+const notyf = new Notyf({
+    duration: 3000,
+    position: {
+        x: 'left',
+        y: 'top'
+    },
+    dismissible: false
+});
+
 const setData = (data) => {
     localStorage.setItem('cmsData', JSON.stringify(data));
 }
@@ -65,5 +74,6 @@ export {
     showModal,
     hideModal,
     timeAgo,
-    showQuestionModal
+    showQuestionModal,
+    notyf
 }
