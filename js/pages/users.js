@@ -1,4 +1,4 @@
-import {getData, hideModal, notyf, setData, showModal} from "../utils/utils.js";
+import {getData, hideModal, notyf, setData, showModal, showQuestionModal} from "../utils/utils.js";
 
 window.addEventListener('load', () => {
     const newUserModalBtn = document.querySelector('#newUserModalBtn');
@@ -60,7 +60,8 @@ window.addEventListener('load', () => {
                     data.users.push(newUser);
                     setData(data);
                     showingUsers = data.users;
-                    showUsers([...showingUsers].reverse(), page, limit);
+                    showingUsers = handleFilters([...data.users].reverse());
+                    showUsers(showingUsers, page, limit);
                     hideModal('newUserModal');
                     notyf.success('User added successfully.');
                 } else {
@@ -80,13 +81,16 @@ window.addEventListener('load', () => {
         const deleteBtn = event.target.closest('.userDelete');
         if (!deleteBtn) return;
 
-        const id = deleteBtn.dataset.id;
-        const userIndex = data.users.findIndex(user => user.id === id);
+        showQuestionModal('Delete user?', () => {
+            const id = deleteBtn.dataset.id;
+            const userIndex = data.users.findIndex(user => user.id === id);
 
-        data.users.splice(userIndex, 1);
-        setData(data);
-        showingUsers = data.users;
-        showUsers([...showingUsers].reverse(), page, limit);
+            data.users.splice(userIndex, 1);
+            setData(data);
+            showingUsers = data.users;
+            showingUsers = handleFilters([...data.users].reverse());
+            showUsers(showingUsers, page, limit);
+        });
     });
 
     // edit user
@@ -126,7 +130,8 @@ window.addEventListener('load', () => {
                         showingUsers[userIndex].role = role;
 
                         setData(data);
-                        showUsers([...showingUsers].reverse(), page, limit);
+                        showingUsers = handleFilters([...data.users].reverse());
+                        showUsers(showingUsers, page, limit);
                         hideModal('editUserModal');
                         notyf.success('User edited successfully.');
                     } else {
@@ -155,7 +160,7 @@ window.addEventListener('load', () => {
     });
 });
 
-const showUsers = (users, page, limit, append=false) => {
+const showUsers = (users, page, limit, append = false) => {
     const usersContainer = document.querySelector('#usersContainer');
     const usersNotFound = document.querySelector('#usersNotFound');
 
