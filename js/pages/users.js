@@ -6,6 +6,7 @@ window.addEventListener('load', () => {
     const newUserModalError = document.querySelector('#newUserModalError');
     const newUserSubmitBtn = document.querySelector('#newUserSubmitBtn');
     const newUserForm = document.querySelector('#newUserForm');
+    const usersTable = document.querySelector('#usersTable');
 
     let data = getData();
     let showingUsers = data.users;
@@ -14,7 +15,7 @@ window.addEventListener('load', () => {
 
     // show 10 users Default
     setTimeout(() => {
-        showUsers(showingUsers.reverse(), page, limit);
+        showUsers([...showingUsers].reverse(), page, limit);
     }, 3000);
 
     // new user
@@ -50,8 +51,7 @@ window.addEventListener('load', () => {
                     data.users.push(newUser);
                     setData(data);
                     showingUsers = data.users;
-                    showUsers(showingUsers.reverse(), page, limit);
-
+                    showUsers([...showingUsers].reverse(), page, limit);
                     hideModal('newUserModal');
                     notyf.success('User added successfully.');
                 } else {
@@ -66,6 +66,19 @@ window.addEventListener('load', () => {
         }
     });
 
+    // delete user
+    usersTable.addEventListener('click', (event) => {
+        const deleteBtn = event.target.closest('.userDelete');
+        if (!deleteBtn) return;
+
+        const id = deleteBtn.dataset.id;
+        const userIndex = data.users.findIndex(user => user.id === id);
+
+        data.users.splice(userIndex, 1);
+        setData(data);
+        showingUsers = data.users;
+        showUsers([...showingUsers].reverse(), page, limit);
+    })
 });
 
 const showUsers = (users, page, limit, append=false) => {
