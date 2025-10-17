@@ -16,6 +16,7 @@ window.addEventListener('load', () => {
     const editRole = document.querySelector('#editRole');
     const editUserSubmitBtn = document.querySelector('#editUserSubmitBtn');
     const filters = document.querySelectorAll('.filter');
+    const showMoreUsers = document.querySelector('#showMoreUsers');
 
     let data = getData();
     let showingUsers = data.users;
@@ -25,6 +26,10 @@ window.addEventListener('load', () => {
     // show 10 users Default
     setTimeout(() => {
         showUsers([...showingUsers].reverse(), page, limit);
+
+        if (showingUsers.length > limit) {
+            showMoreUsers.classList.remove('hidden');
+        }
     }, 1000);
 
     // new user
@@ -154,31 +159,43 @@ window.addEventListener('load', () => {
     // filters
     filters.forEach((filter) => {
         filter.addEventListener('input', () => {
+            page = 1;
             showingUsers = handleFilters([...data.users].reverse());
             showUsers(showingUsers, page, limit);
         });
+    });
+
+    // show more users
+    showMoreUsers.addEventListener('click', () => {
+        page++;
+        showingUsers = handleFilters([...data.users].reverse());
+        showUsers(showingUsers, page, limit);
     });
 });
 
 const showUsers = (users, page, limit, append = false) => {
     const usersContainer = document.querySelector('#usersContainer');
     const usersNotFound = document.querySelector('#usersNotFound');
+    const showMoreUsers = document.querySelector('#showMoreUsers');
+
+    if (users.length > page * limit) {
+        showMoreUsers.classList.remove('hidden');
+    }else {
+        showMoreUsers.classList.add('hidden');
+    }
 
     if (!append) usersContainer.innerHTML = "";
 
     const stopIndex = page * limit;
-    const startIndex = stopIndex - limit;
-    let rowCount = startIndex;
-
 
     if (users.length) {
         usersNotFound.classList.add('hidden');
 
-        users.slice(startIndex, stopIndex).forEach((user) => {
+        users.slice(0, stopIndex).forEach((user, index) => {
             usersContainer.insertAdjacentHTML('beforeend',
                 `
                     <tr class="bg-white dark:bg-zinc-800 hover:shadow-md transition-shadow rounded-xl myShadow">
-                        <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400">${++rowCount}</td>
+                        <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400">${index+1}</td>
                         <td class="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-100">${user.fullName}</td>
                         <td class="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-100">${user.username}</td>
                         <td class="px-4 py-3 text-zinc-600 dark:text-zinc-300">${user.email}</td>
