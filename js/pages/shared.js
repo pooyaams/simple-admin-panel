@@ -15,6 +15,9 @@ window.addEventListener('load', () => {
     const adminCurrentPassword = document.querySelector('#adminCurrentPassword');
     const adminNewPassword = document.querySelector('#adminNewPassword');
     const editAdminBtn = document.querySelector('#editAdminBtn');
+    const sidebarToggleBtn = document.querySelector('#sidebarToggleBtn');
+    const sidebar = document.querySelector('#sidebar');
+    const overlay = document.querySelector('#overlay');
 
     const isLogin = (JSON.parse(localStorage.getItem('cmsUser')));
 
@@ -79,5 +82,30 @@ window.addEventListener('load', () => {
         setData(data);
 
         hideModal('editAdminInfoModal');
+    });
+
+    // sidebar
+    sidebarToggleBtn.addEventListener('click', () => {
+        let isOpen = sidebarToggleBtn.getAttribute('aria-expanded') === 'true';
+
+        if (isOpen) {
+            sidebar.style.left = "-288px";
+            overlay.classList.add('hidden');
+            sidebarToggleBtn.setAttribute('aria-expanded', 'false');
+            sidebarToggleBtn.innerHTML = `        
+                <svg class="size-8">
+                    <use href="#menu"></use>
+                </svg>
+            `;
+        }else {
+            sidebar.style.left = "0";
+            overlay.classList.remove('hidden');
+            sidebarToggleBtn.setAttribute('aria-expanded', 'true');
+            sidebarToggleBtn.innerHTML = `        
+                <svg class="size-8">
+                    <use href="#x-mark"></use>
+                </svg>
+            `;
+        }
     });
 })

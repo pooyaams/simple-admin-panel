@@ -86,18 +86,15 @@
 </svg>
 
 <!--mobile top bar-->
-<div class="fixed top-0 h-15 w-full myShadow bg-white dark:bg-zinc-800 px-3 lg:hidden">
-    <div class="size-full flex items-center justify-start">
-        <svg class="size-8 hidden">
+<div class="fixed top-0 h-15 w-full myShadow bg-white dark:bg-zinc-800 px-3 z-20 lg:hidden">
+    <button id="sidebarToggleBtn" aria-expanded="false" class="size-full flex items-center justify-start">
+        <svg class="size-8">
             <use href="#menu"></use>
         </svg>
-        <svg class="size-8">
-            <use href="#x-mark"></use>
-        </svg>
-    </div>
+    </button>
 </div>
 
-<aside class="fixed lg:sticky top-15 lg:top-0 -left-72 lg:left-0 min-w-72 h-screen bg-white dark:bg-zinc-800 myShadow transition-all duration-200 px-6 py-8 max-lg:z-20 max-lg:border-t max-lg:border-zinc-200 dark:max-lg:border-zinc-700">
+<aside id="sidebar" class="fixed lg:sticky top-15 lg:top-0 lg:left-0 min-w-72 h-[calc(100vh-60px)] lg:h-screen bg-white dark:bg-zinc-800 myShadow transition-all duration-200 px-6 py-8 max-lg:z-20 max-lg:border-t max-lg:border-zinc-200 dark:max-lg:border-zinc-700" style="left: -288px">
     <div class="h-full flex flex-col">
         <header class="shrink-0 border-b border-b-zinc-200 dark:border-b-zinc-700 pb-5">
             <div class="flex justify-between items-center overflow-hidden">
@@ -331,7 +328,7 @@
 </div>
 
 <div id="editAdminInfoModal"
-     class="fixed inset-0 w-full min-h-screen flex items-center justify-center mx-auto bg-black/30 backdrop-blur-xs transition duration-200  opacity-0 pointer-events-none">
+     class="fixed inset-0 w-full min-h-screen flex items-center justify-center mx-auto bg-black/30 backdrop-blur-xs z-30 transition duration-200  opacity-0 pointer-events-none">
     <div class="max-w-110 w-full bg-zinc-50 dark:bg-zinc-900 rounded-xl p-6">
         <header class="flex items-center justify-between">
             <h2 class="text-zinc-900 dark:text-zinc-100 font-bold text-xl">Edit Admin</h2>
@@ -388,7 +385,7 @@
     </div>
 </div>
 
-<div id="overlay" class="fixed inset-0 w-full h-screen bg-black/20 blur-[6px] z-10 hidden"></div>
+<div id="overlay" class="fixed inset-0 w-full h-screen bg-black/30 backdrop-blur-[5px] z-10 hidden"></div>
 
 <script src="./vendor/notyf/notyf.min.js"></script>
 <script src="./vendor/sweetalert2/sweetalert2@11.js"></script>
