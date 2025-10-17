@@ -69,6 +69,7 @@ window.addEventListener('load', () => {
                     showUsers(showingUsers, page, limit);
                     hideModal('newUserModal');
                     notyf.success('User added successfully.');
+                    newUserModalError.innerHTML = '';
                 } else {
                     newUserModalError.innerHTML = 'Username or Email already exists.';
                 }
@@ -88,7 +89,7 @@ window.addEventListener('load', () => {
 
         showQuestionModal('Delete user?', () => {
             const id = deleteBtn.dataset.id;
-            const userIndex = data.users.findIndex(user => user.id === id);
+            const userIndex = showingUsers.findIndex(user => user.id === id);
 
             data.users.splice(userIndex, 1);
             setData(data);
@@ -104,7 +105,7 @@ window.addEventListener('load', () => {
         if (!editBtn) return;
 
         const id = editBtn.dataset.id;
-        const userIndex = data.users.findIndex(user => user.id === id);
+        const userIndex = showingUsers.findIndex(user => user.id === id);
 
         editFullName.value = showingUsers[userIndex].fullName;
         editUsername.value = showingUsers[userIndex].username;
@@ -139,6 +140,7 @@ window.addEventListener('load', () => {
                         showUsers(showingUsers, page, limit);
                         hideModal('editUserModal');
                         notyf.success('User edited successfully.');
+                        editUserModalError.innerHTML = '';
                     } else {
                         editUserModalError.innerHTML = 'Username or Email already exists.';
                     }
