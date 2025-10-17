@@ -7,6 +7,14 @@ window.addEventListener('load', () => {
     const newUserSubmitBtn = document.querySelector('#newUserSubmitBtn');
     const newUserForm = document.querySelector('#newUserForm');
     const usersTable = document.querySelector('#usersTable');
+    const editUserModalXBtn = document.querySelector('#editUserModalXBtn');
+    const editUserModalError = document.querySelector('#editUserModalError');
+    const editFullName = document.querySelector('#editFullName');
+    const editUsername = document.querySelector('#editUsername');
+    const editEmail = document.querySelector('#editEmail');
+    const editPassword = document.querySelector('#editPassword');
+    const editRole = document.querySelector('#editRole');
+    const editUserSubmitBtn = document.querySelector('#editUserSubmitBtn');
 
     let data = getData();
     let showingUsers = data.users;
@@ -16,7 +24,7 @@ window.addEventListener('load', () => {
     // show 10 users Default
     setTimeout(() => {
         showUsers([...showingUsers].reverse(), page, limit);
-    }, 3000);
+    }, 1000);
 
     // new user
     newUserModalBtn.addEventListener('click', () => {
@@ -78,7 +86,65 @@ window.addEventListener('load', () => {
         setData(data);
         showingUsers = data.users;
         showUsers([...showingUsers].reverse(), page, limit);
-    })
+    });
+
+    // edit user
+    usersTable.addEventListener('click', (event) => {
+        const editBtn = event.target.closest('.userEdit');
+        if (!editBtn) return;
+
+        const id = editBtn.dataset.id;
+        const userIndex = data.users.findIndex(user => user.id === id);
+
+        editFullName.value = showingUsers[userIndex].fullName;
+        editUsername.value = showingUsers[userIndex].username;
+        editEmail.value = showingUsers[userIndex].email;
+        editPassword.value = showingUsers[userIndex].password;
+        editRole.value = showingUsers[userIndex].role;
+
+        showModal('editUserModal');
+
+        // submit edited info
+        editUserSubmitBtn.addEventListener('click', () => {
+            const fullName = editFullName.value.trim();
+            const username = editUsername.value.trim();
+            const email = editEmail.value.trim();
+            const password = editPassword.value.trim();
+            const role = editRole.value;
+
+            if (fullName !== "" && username !== "" && email !== "" && password !== "" && role !== "0") {
+                if (username.length < 15) {
+                    const isDuplicate = data.users.some((user) => (user.email === email || user.username === username) && user.id !== id);
+
+                    if (!isDuplicate) {
+
+                        showingUsers[userIndex].fullName = fullName;
+                        showingUsers[userIndex].username = username;
+                        showingUsers[userIndex].email = email;
+                        showingUsers[userIndex].password = password;
+                        showingUsers[userIndex].role = role;
+
+                        setData(data);
+                        showUsers([...showingUsers].reverse(), page, limit);
+                        hideModal('editUserModal');
+                        notyf.success('User edited successfully.');
+                    } else {
+                        editUserModalError.innerHTML = 'Username or Email already exists.';
+                    }
+
+                } else {
+                    editUserModalError.innerHTML = 'Username must be less then 15 characters.';
+                }
+            } else {
+                editUserModalError.innerHTML = 'please fill all fields.';
+            }
+        })
+    });
+    editUserModalXBtn.addEventListener('click', () => {
+        newUserForm.reset();
+        hideModal('editUserModal');
+    });
+
 });
 
 const showUsers = (users, page, limit, append=false) => {
