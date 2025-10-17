@@ -15,6 +15,7 @@ window.addEventListener('load', () => {
     const editPassword = document.querySelector('#editPassword');
     const editRole = document.querySelector('#editRole');
     const editUserSubmitBtn = document.querySelector('#editUserSubmitBtn');
+    const filters = document.querySelectorAll('.filter');
 
     let data = getData();
     let showingUsers = data.users;
@@ -145,6 +146,13 @@ window.addEventListener('load', () => {
         hideModal('editUserModal');
     });
 
+    // filters
+    filters.forEach((filter) => {
+        filter.addEventListener('input', () => {
+            showingUsers = handleFilters([...data.users].reverse());
+            showUsers(showingUsers, page, limit);
+        });
+    });
 });
 
 const showUsers = (users, page, limit, append=false) => {
@@ -192,4 +200,16 @@ const showUsers = (users, page, limit, append=false) => {
     } else {
         usersNotFound.classList.remove('hidden');
     }
+}
+
+const handleFilters = (users) => {
+    const usernameFilter = document.querySelector('#usernameFilter').value.trim().toLowerCase();
+    const roleFilter = document.querySelector('#roleFilter').value;
+
+    return users.filter(user =>
+        (user.fullName.toLowerCase().includes(usernameFilter)
+            || user.username.toLowerCase().includes(usernameFilter)
+            || user.email.toLowerCase().includes(usernameFilter)) &&
+        (roleFilter === "0" || user.role === roleFilter)
+    );
 }

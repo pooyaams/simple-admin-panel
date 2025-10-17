@@ -205,26 +205,20 @@
         </div>
 
         <!--filters-->
-        <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 pb-8 border-b border-zinc-200 dark:border-zinc-700">
+        <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 pb-8 border-b border-zinc-200 dark:border-zinc-700">
             <div>
-                <input type="text"
-                       class="h-10 w-full border bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-700 py-px px-2 rounded-md focus:border-zinc-500"
-                       placeholder="Email or Username">
+                <input id="usernameFilter" type="text"
+                       class="filter h-10 w-full border bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border-zinc-200 dark:border-zinc-700 py-px px-2 rounded-md focus:border-zinc-500"
+                       placeholder="Name or Email or Username">
             </div>
             <div>
-                <select class="h-10 w-full border bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 *:text-zinc-900 *:dark:text-zinc-100 border-zinc-200 dark:border-zinc-700 py-px px-2 rounded-md">
-                    <option class="hidden">Role</option>
-                    <option class="admin">Admin</option>
-                    <option class="user">User</option>
+                <select id="roleFilter" class="filter h-10 w-full border bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 *:text-zinc-900 *:dark:text-zinc-100 border-zinc-200 dark:border-zinc-700 py-px px-2 rounded-md">
+                    <option value="0">All</option>
+                    <option value="admin">Admin</option>
+                    <option value="user">User</option>
                 </select>
             </div>
-            <div>
-                <select class="h-10 w-full border bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 *:text-zinc-900 *:dark:text-zinc-100 border-zinc-200 dark:border-zinc-700 py-px px-2 rounded-md">
-                    <option class="hidden">Role</option>
-                    <option class="new">Newest</option>
-                    <option class="old">Oldest</option>
-                </select>
-            </div>
+
         </div>
 
         <!--users-->
